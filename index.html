@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de QR</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            background-color: #f4f4f4;
+        }
+        #qr-container {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: #fff;
+            min-height: 256px;
+            min-width: 256px;
+        }
+        input[type="text"] { width: 300px; padding: 5px; }
+        button { padding: 5px 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Generador de Código QR (con JavaScript)</h2>
+
+    <div>
+        <label for="url_input">Introduce tu URL:</label>
+        <input type="text" id="url_input" placeholder="https://www.google.com">
+        <button id="generate_btn">Generar QR</button>
+    </div>
+
+    <div id="qr-container">
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+    <script>
+        // Obtenemos referencias a los elementos del HTML
+        const generateButton = document.getElementById('generate_btn');
+        const urlInput = document.getElementById('url_input');
+        const qrContainer = document.getElementById('qr-container');
+
+        // Función para generar el QR
+        function generarQR() {
+            const urlValue = urlInput.value; // Capturamos el texto del input
+
+            // 1. Justificación: Si no hay texto, no hacemos nada.
+            if (!urlValue) {
+                alert("Por favor, introduce una URL.");
+                return;
+            }
+
+            // 2. Limpiamos el contenedor por si había un QR anterior
+            qrContainer.innerHTML = ""; 
+
+            // 3. Justificación: Aquí usamos la librería 'qrious'
+            // Creamos un nuevo objeto QRious y le decimos:
+            // - element: Dónde dibujarse (en nuestro <div>)
+            // - size: El tamaño en píxeles
+            // - value: El texto que debe codificar (la URL)
+            new QRious({
+                element: qrContainer,
+                size: 256,
+                value: urlValue
+            });
+        }
+
+        // 5. Asignamos la función al evento 'click' del botón
+        generateButton.addEventListener('click', generarQR);
+    </script>
+
+</body>
+</html>
